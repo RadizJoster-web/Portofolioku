@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radiz Dirganta — Fullstack Developer // Tactical Portfolio</title>
+    <meta
+      name="description"
+      content="Portofolio interaktif bertema FPS milik Radiz Dirganta, Fullstack Developer."
+    />
+
+    <!-- ============================================================
+     FONTS — Rajdhani (display/HUD), Inter (body), JetBrains Mono (data)
+     ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+     CUSTOM CURSOR — AIM / CROSSHAIR
+     ============================================================ -->
+    <div id="aim-cursor" class="aim-cursor" aria-hidden="true">
+      <span class="aim-bracket aim-tl"></span>
+      <span class="aim-bracket aim-tr"></span>
+      <span class="aim-bracket aim-bl"></span>
+      <span class="aim-bracket aim-br"></span>
+      <span class="aim-dot"></span>
+      <span class="aim-line aim-line-h"></span>
+      <span class="aim-line aim-line-v"></span>
+      <span class="aim-label">LOCKED</span>
+    </div>
+
+    <!-- ============================================================
+     BACKGROUND LAYER — animated grid + floating particles
+     ============================================================ -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <canvas id="particles" class="bg-particles" aria-hidden="true"></canvas>
+    <div class="bg-scanline" aria-hidden="true"></div>
+
+    <!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+    <header class="navbar" id="navbar">
+      <div class="navbar-main">
+        <a href="#hero" class="logo interactive">
+          <span class="logo-bracket">[</span
+          ><img
+            src="./images/target (1).png"
+            alt="icon"
+            class="logo-icon"
+          /><span class="logo-bracket">]</span>
+          <span class="logo-sub">DEV.OPS</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#about" class="nav-link interactive"
+            ><span class="nav-index">01</span>About</a
+          >
+          <a href="#skills" class="nav-link interactive"
+            ><span class="nav-index">02</span>Loadout</a
+          >
+          <a href="#projects" class="nav-link interactive"
+            ><span class="nav-index">03</span>Missions</a
+          >
+          <a href="#timeline" class="nav-link interactive"
+            ><span class="nav-index">04</span>Progress</a
+          >
+          <a href="#contact" class="nav-link interactive"
+            ><span class="nav-index">05</span>Comms</a
+          >
+        </nav>
+
+        <div class="navbar-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle interactive"
+            aria-label="Toggle light/dark mode"
+          >
+            <span class="theme-icon theme-icon-dark">●</span>
+            <span class="theme-icon theme-icon-light">○</span>
+          </button>
+          <button
+            class="nav-menu-btn interactive"
+            id="menu-toggle"
+            aria-label="Toggle menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HUD substrip — decorative only -->
+      <div class="hud-strip" aria-hidden="true">
+        <span class="hud-item"><i class="hud-led"></i>SYSTEM ONLINE</span>
+        <span class="hud-divider">/</span>
+        <span class="hud-item">FPS: <b id="hud-fps">144</b></span>
+        <span class="hud-divider">/</span>
+        <span class="hud-item">PING: <b id="hud-ping">12</b>ms</span>
+        <span class="hud-divider">/</span>
+        <span class="hud-item">DEVELOPER MODE: <b>ENABLED</b></span>
+        <span class="hud-divider">/</span>
+        <span class="hud-item">COORD: <b id="hud-coord">X:0000 Y:0000</b></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================================================
+       SECTION: HERO
+       ============================================================ -->
+      <section id="hero" class="hero" data-reveal-group>
+        <div class="radar" aria-hidden="true">
+          <div class="radar-ring radar-ring-1"></div>
+          <div class="radar-ring radar-ring-2"></div>
+          <div class="radar-ring radar-ring-3"></div>
+          <div class="radar-sweep"></div>
+          <span
+            class="radar-blip"
+            style="--bx: 30%; --by: 65%; --bd: 1.4s"
+          ></span>
+          <span
+            class="radar-blip"
+            style="--bx: 72%; --by: 40%; --bd: 2.6s"
+          ></span>
+          <span
+            class="radar-blip"
+            style="--bx: 55%; --by: 80%; --bd: 3.4s"
+          ></span>
+        </div>
+
+        <div class="hero-inner">
+          <div class="hero-text" data-reveal>
+            <p class="eyebrow">
+              <span class="eyebrow-dot"></span>STATUS: AVAILABLE FOR HIRE
+            </p>
+            <h1 class="hero-name">
+              RADIZ <span class="text-accent">DIRGANTA</span>
+            </h1>
+            <p class="hero-role">
+              FULL-STACK <span class="role-sep">//</span> FPS ENTHUSIAST
+            </p>
+            <p class="hero-desc">
+              Reporting for duty, Sir. Saya Radiz Dirganta, seorang Full-Stack
+              Web Developer. Spesialisasi saya adalah mengeksekusi misi
+              pembangunan website modern dari end-to-end. Dengan AI sebagai
+              amunisi utama dan taktik pengembangan yang adaptif, saya
+              memastikan setiap baris kode menghasilkan sistem yang scalable
+              dengan desain visual berpresisi tinggi
+            </p>
+            <div class="hero-cta">
+              <a href="#" class="btn btn-primary interactive" download>
+                <span>DOWNLOAD CV</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#projects" class="btn btn-ghost interactive">
+                <span>VIEW MISSIONS</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal>
+            <div class="hero-frame">
+              <span class="frame-corner fc-tl"></span>
+              <span class="frame-corner fc-tr"></span>
+              <span class="frame-corner fc-bl"></span>
+              <span class="frame-corner fc-br"></span>
+              <img
+                src="images/my-image.png"
+                alt="Ilustrasi operator developer"
+                class="hero-avatar"
+              />
+              <div class="frame-tag">OPERATOR // ONLINE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span>SCROLL</span>
+          <span class="scroll-line"></span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+       SECTION: ABOUT ME
+       ============================================================ -->
+      <section id="about" class="about section">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow">01 / INTEL</p>
+          <h2 class="section-title">ABOUT THE OPERATOR</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text" data-reveal>
+            <p>
+              Halo! Saya Radiz, seorang Fullstack Developer dengan pengalaman
+              membangun web end-to-end. Di luar coding, saya menghabiskan waktu
+              di server FPS kompetitif dan kebiasaan itu menular ke cara saya
+              bekerja: cepat membaca masalah, presisi dalam eksekusi, dan selalu
+              mencari celah untuk optimasi.
+            </p>
+            <p>
+              Saya percaya antarmuka terbaik terasa seperti HUD game yang baik:
+              informatif, ringan, dan tidak pernah menghalangi pengguna untuk
+              fokus pada tujuan mereka. Itu yang saya bawa ke setiap proyek baik
+              untuk klien, tim, maupun eksperimen pribadi.
+            </p>
+            <div class="about-interests">
+              <span class="chip interactive">UI/UX Engineering</span>
+              <span class="chip interactive">Game-inspired Interface</span>
+              <span class="chip interactive">Performance Optimization</span>
+              <span class="chip interactive">Scalable System</span>
+            </div>
+          </div>
+
+          <div class="about-stats" data-reveal>
+            <div class="stat-card interactive">
+              <span class="stat-value"
+                ><span class="counter" data-target="3">0</span>+</span
+              >
+              <span class="stat-label">Tahun Pengalaman</span>
+            </div>
+            <div class="stat-card interactive">
+              <span class="stat-value"
+                ><span class="counter" data-target="20">0</span>+</span
+              >
+              <span class="stat-label">Proyek Diselesaikan</span>
+            </div>
+            <div class="stat-card interactive">
+              <span class="stat-value"
+                ><span class="counter" data-target="12">0</span>+</span
+              >
+              <span class="stat-label">Teknologi Dikuasai</span>
+            </div>
+            <div class="stat-card interactive">
+              <span class="stat-value"
+                ><span class="counter" data-target="99">0</span>%</span
+              >
+              <span class="stat-label">Akurasi Deadline</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+       SECTION: SKILLS — LOADOUT
+       ============================================================ -->
+      <section id="skills" class="skills section">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow">02 / LOADOUT</p>
+          <h2 class="section-title">EQUIPPED SKILLS</h2>
+        </div>
+
+        <div class="loadout-grid">
+          <div class="loadout-card interactive" data-reveal>
+            <div class="loadout-header">
+              <span class="loadout-icon">⌁</span>
+              <h3>FRONTEND LOADOUT</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row">
+                <span class="skill-name">React</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="90"></span>
+                </div>
+                <span class="skill-pct">90%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">TypeScript</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="85"></span>
+                </div>
+                <span class="skill-pct">85%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Tailwind CSS</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="92"></span>
+                </div>
+                <span class="skill-pct">92%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">JavaScript (ES6+)</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="95"></span>
+                </div>
+                <span class="skill-pct">95%</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="loadout-card interactive" data-reveal>
+            <div class="loadout-header">
+              <span class="loadout-icon">⚙</span>
+              <h3>BACKEND LOADOUT</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row">
+                <span class="skill-name">Node.js</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="80"></span>
+                </div>
+                <span class="skill-pct">80%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Express</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="78"></span>
+                </div>
+                <span class="skill-pct">78%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">PHP</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="70"></span>
+                </div>
+                <span class="skill-pct">70%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Python (FastAPI)</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="65"></span>
+                </div>
+                <span class="skill-pct">65%</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="loadout-card interactive" data-reveal>
+            <div class="loadout-header">
+              <span class="loadout-icon">◈</span>
+              <h3>TOOLS &amp; UTILITY</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row">
+                <span class="skill-name">Git &amp; GitHub</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="90"></span>
+                </div>
+                <span class="skill-pct">90%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Docker</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="60"></span>
+                </div>
+                <span class="skill-pct">60%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Figma</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="75"></span>
+                </div>
+                <span class="skill-pct">75%</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">AI-assisted Dev</span>
+                <div class="skill-bar">
+                  <span class="skill-fill" data-level="88"></span>
+                </div>
+                <span class="skill-pct">88%</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+       SECTION: PROJECTS — MISSION SELECT
+       ============================================================ -->
+      <section id="projects" class="projects section">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow">03 / MISSION SELECT</p>
+          <h2 class="section-title">CHOOSE YOUR MISSION</h2>
+        </div>
+
+        <div class="mission-grid">
+          <article
+            class="mission-card interactive"
+            data-target-lock
+            data-reveal
+          >
+            <div class="lock-frame" aria-hidden="true">
+              <span class="lock-text">TARGET LOCKED</span>
+              <span class="lock-corner lc-tl"></span>
+              <span class="lock-corner lc-tr"></span>
+              <span class="lock-corner lc-bl"></span>
+              <span class="lock-corner lc-br"></span>
+            </div>
+            <div class="mission-thumb">
+              <img
+                src="./images/kalkulator.png"
+                alt="Pratinjau aplikasi Kalkulator"
+              />
+              <span class="mission-difficulty diff-easy">EASY</span>
+            </div>
+            <div class="mission-body">
+              <p class="mission-id">MISSION_01</p>
+              <h3 class="mission-title">Kalkulator</h3>
+              <p class="mission-desc">
+                Kalkulator web responsif dengan operasi dasar &amp; lanjutan,
+                riwayat perhitungan, dan dukungan input keyboard penuh untuk
+                kecepatan eksekusi maksimal.
+              </p>
+              <div class="mission-tech">
+                <span class="tech-chip">HTML</span>
+                <span class="tech-chip">CSS</span>
+                <span class="tech-chip">JavaScript</span>
+              </div>
+              <div class="mission-actions">
+                <a
+                  href="./pages/kalkulator/index.html"
+                  class="btn btn-small btn-primary interactive"
+                  >DEMO</a
+                >
+                <a href="#" class="btn btn-small btn-ghost interactive"
+                  >REPOSITORY</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="mission-card interactive"
+            data-target-lock
+            data-reveal
+          >
+            <div class="lock-frame" aria-hidden="true">
+              <span class="lock-text">TARGET LOCKED</span>
+              <span class="lock-corner lc-tl"></span>
+              <span class="lock-corner lc-tr"></span>
+              <span class="lock-corner lc-bl"></span>
+              <span class="lock-corner lc-br"></span>
+            </div>
+            <div class="mission-thumb">
+              <img
+                src="images/todolist.png"
+                alt="Pratinjau aplikasi Todolist"
+              />
+              <span class="mission-difficulty diff-normal">NORMAL</span>
+            </div>
+            <div class="mission-body">
+              <p class="mission-id">MISSION_02</p>
+              <h3 class="mission-title">Todolist</h3>
+              <p class="mission-desc">
+                Aplikasi pencatat tugas dengan local storage, filter status
+                (aktif/selesai), dan reorder drag-and-drop untuk manajemen
+                prioritas yang cepat.
+              </p>
+              <div class="mission-tech">
+                <span class="tech-chip">HTML</span>
+                <span class="tech-chip">CSS</span>
+                <span class="tech-chip">JavaScript</span>
+              </div>
+              <div class="mission-actions">
+                <a
+                  href="./pages/todolist/index.html"
+                  class="btn btn-small btn-primary interactive"
+                  >DEMO</a
+                >
+                <a href="#" class="btn btn-small btn-ghost interactive"
+                  >REPOSITORY</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+       SECTION: EXPERIENCE TIMELINE — LEVEL PROGRESS
+       ============================================================ -->
+      <section id="timeline" class="timeline section">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow">04 / PROGRESS LOG</p>
+          <h2 class="section-title">LEVEL PROGRESSION</h2>
+        </div>
+
+        <div class="level-track">
+          <div class="level-node interactive" data-reveal>
+            <div class="level-marker">LVL 1</div>
+            <div class="level-content">
+              <p class="level-year">2019</p>
+              <h3>Memulai Perjalanan Coding</h3>
+              <p>
+                Belajar HTML, CSS, dan JavaScript dasar secara mandiri sambil
+                menempuh pendidikan menengah. Membangun proyek-proyek kecil
+                sebagai latihan dasar.
+              </p>
+            </div>
+          </div>
+
+          <div class="level-node interactive" data-reveal>
+            <div class="level-marker">LVL 2</div>
+            <div class="level-content">
+              <p class="level-year">2021</p>
+              <h3>Kuliah &amp; Eksplorasi Frontend dan Backend</h3>
+              <p>
+                Masuk perguruan tinggi jurusan Informatika, mendalami Frontend
+                dan ekosistem Backend. Mulai aktif berkontribusi pada proyek tim
+                kampus.
+              </p>
+            </div>
+          </div>
+
+          <div class="level-node interactive" data-reveal>
+            <div class="level-marker">LVL 3</div>
+            <div class="level-content">
+              <p class="level-year">2023</p>
+              <h3>Magang Fullstack Developer</h3>
+              <p>
+                Bergabung sebagai magang di sebuah startup, menangani
+                pengembangan website dari awal hingga bermanfaat bagi ribuan
+                orang
+              </p>
+            </div>
+          </div>
+
+          <div class="level-node interactive level-node-current" data-reveal>
+            <div class="level-marker">LVL 4</div>
+            <div class="level-content">
+              <p class="level-year">2024 — SEKARANG</p>
+              <h3>Senior Web Developer</h3>
+              <p>
+                Mengerjakan proyek freelance dan mengajar, memperluas kemampuan
+                ke backend (Java) sambil terus mengasah desain interface bergaya
+                game.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+       SECTION: CONTACT — COMMUNICATION TERMINAL
+       ============================================================ -->
+      <section id="contact" class="contact section">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow">05 / COMMS</p>
+          <h2 class="section-title">OPEN CHANNEL</h2>
+        </div>
+
+        <div class="terminal" data-reveal>
+          <div class="terminal-bar">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-path">comms@raka-pratama:~</span>
+          </div>
+          <div class="terminal-body">
+            <p class="terminal-line">
+              <span class="terminal-prompt">$</span> establish_connection
+              --target=operator
+            </p>
+            <p class="terminal-line terminal-typed" id="terminal-typed"></p>
+
+            <ul class="terminal-links">
+              <li>
+                <span class="terminal-key">EMAIL</span>
+                <a
+                  href="mailto:radizdirganta0101@gmail.com"
+                  class="terminal-value interactive"
+                  >radizdirganta0101@gmail.com</a
+                >
+              </li>
+              <li>
+                <span class="terminal-key">LINKEDIN</span>
+                <a
+                  href="https://www.linkedin.com/in/radiz-dirganta-834677331/"
+                  target="_blank"
+                  rel="noopener"
+                  class="terminal-value interactive"
+                  >linkedin.com/in/radiz-dirganta</a
+                >
+              </li>
+              <li>
+                <span class="terminal-key">GITHUB</span>
+                <a
+                  href="https://github.com/RadizJoster-web"
+                  target="_blank"
+                  rel="noopener"
+                  class="terminal-value interactive"
+                  >github.com/RadizJoster-web</a
+                >
+              </li>
+              <li>
+                <span class="terminal-key">INSTAGRAM</span>
+                <a
+                  href="https://www.instagram.com/radizslur/"
+                  target="_blank"
+                  rel="noopener"
+                  class="terminal-value interactive"
+                  >@radizslur</a
+                >
+              </li>
+            </ul>
+
+            <p class="terminal-line terminal-blink">
+              <span class="terminal-prompt">$</span>
+              <span class="cursor-blink">_</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 RADIZ DIRGANTA — ALL SYSTEMS OPERATIONAL</p>
+      <p class="footer-sub">BUILT WITH HTML / CSS / JS · NO FRAMEWORK</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
